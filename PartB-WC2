@@ -1,0 +1,31 @@
+import java.util.*;
+import java.util.stream.*;
+
+class Student {
+    String name;
+    int marks;
+
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+}
+
+public class PartB {
+    public static void main(String[] args) {
+        List<Student> students = Arrays.asList(
+            new Student("Rahul", 85),
+            new Student("Neha", 65),
+            new Student("Aditi", 92),
+            new Student("Karan", 70),
+            new Student("Simran", 78)
+        );
+
+        System.out.println("🔹 Students scoring above 75 sorted by marks:");
+        students.stream()
+                .filter(s -> s.marks > 75)
+                .sorted((s1, s2) -> Integer.compare(s1.marks, s2.marks))
+                .map(s -> s.name + " (" + s.marks + ")")
+                .forEach(System.out::println);
+    }
+}
